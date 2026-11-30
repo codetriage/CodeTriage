@@ -1,11 +1,32 @@
 version: 2
 updates:
-- package-ecosystem: bundler
-  directory: "/"
-  schedule:
-    interval: monthly
-  open-pull-requests-limit: 10
-  ignore:
-  - dependency-name: neat
-    versions:
-    - "< 4, >= 3.a"
+  - package-ecosystem: "bundler"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    allow:
+      # Update transitive dependencies too.
+      - dependency-type: "all"
+    labels:
+      - "dependencies"
+      - "ruby"
+    groups:
+      ruby-dependencies:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "neat"
+        versions:
+          - "< 4, >= 3.a"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "dependencies"
+    groups:
+      github-actions:
+        update-types:
+          - "minor"
+          - "patch"
