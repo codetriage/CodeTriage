@@ -37,7 +37,7 @@ class EmailRateLimit
     when "wait"
       false
     else
-      raise "Unknown case: #{frequency}"
+      raise "Unknown case: #{minimum_calculated_frequency}"
     end
   end
 
