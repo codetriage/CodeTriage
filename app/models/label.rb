@@ -2,5 +2,5 @@
 
 class Label < ActiveRecord::Base
   has_many :repo_labels
-  has_many :repos, through: :repo_lables
+  has_many :repos, through: :repo_labels
 end
