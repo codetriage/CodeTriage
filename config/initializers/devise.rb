@@ -205,7 +205,17 @@ Devise.setup do |config|
   # ==> OmniAuth
   # Add a new OmniAuth provider. Check the wiki for more information on setting
   # up on your models and hooks.
-  config.omniauth :github, ENV["GITHUB_APP_ID"], ENV["GITHUB_APP_SECRET"], scope: "user:email"
+  if (Rails.env.development? || Rails.env.test?) && ENV["GITHUB_APP_ID"].blank?
+    mockatoo = "https://app.mockatoo.globalunderdog.com/github"
+    config.omniauth :github, "mockatoo", "mockatoo-secret", scope: "user:email",
+      client_options: {
+        site: "#{mockatoo}/api/v3",
+        authorize_url: "#{mockatoo}/login/oauth/authorize",
+        token_url: "#{mockatoo}/login/oauth/access_token"
+      }
+  else
+    config.omniauth :github, ENV["GITHUB_APP_ID"], ENV["GITHUB_APP_SECRET"], scope: "user:email"
+  end
 
   # ==> Warden configuration
   # If you want to use other strategies, that are not supported by Devise, or

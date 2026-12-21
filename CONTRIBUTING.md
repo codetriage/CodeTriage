@@ -95,6 +95,8 @@ $ echo GITHUB_APP_SECRET=<secret from github app> >> .env
 $ echo PORT=3000 >> .env
 ```
 
+You can skip registering a GitHub OAuth app for local development and tests. If `GITHUB_APP_ID` is unset, sign-in falls back to [Mockatoo](https://mockatoo.globalunderdog.com/docs/rails), a hosted mock GitHub OAuth provider. Set `GITHUB_APP_ID` and `GITHUB_APP_SECRET` as above to use a real GitHub app instead.
+
 ### Running the app
 
 Start your app using [Heroku Local](https://devcenter.heroku.com/articles/heroku-local)
